@@ -1,0 +1,56 @@
+# 전기차 충전 구역 장기 점유 관리 서버 설정
+spring:
+  application:
+    name: charging-overstay
+  datasource:
+    url: jdbc:postgresql://localhost:5432/charging_db
+    username: parking
+    password: ${DB_PASSWORD:parking}
+    hikari:
+      maximum-pool-size: 10
+      # 커넥션을 오래 쥐고 있으면 폴링이 멈췄을 때 풀이 마른다.
+      connection-timeout: 3000
+  jpa:
+    hibernate:
+      # 스키마는 07_database/01_create_tables.sql 이 만든다. 부분 유일
+      # 인덱스와 배타 제약은 JPA 가 만들어 주지 못하므로 ddl-auto 를
+      # 쓰면 안 된다. validate 로 두어 엔티티와 실제 표가 어긋나면
+      # 기동 시점에 잡아낸다.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        format_sql: true
+        default_batch_fetch_size: 50
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+charger:
+  api:
+    # 모의 충전기 서버(09_charger_sim/server.py)
+    base-url: ${CHARGER_BASE_URL:http://127.0.0.1:8701}
+    api-key: ${CHARGER_API_KEY:}
+    max-attempts: 3
+    connect-timeout: 2s
+    read-timeout: 2s
+    base-backoff: 400ms
+    max-backoff: 3s
+    # 이 시간을 넘겨 응답이 없으면 장기 점유 판정을 UNKNOWN 으로 돌린다.
+    gap-limit: 10m
+
+charging:
+  sync-delay-ms: 60000
+  noshow-delay-ms: 600000
+
+ai:
+  base-url: ${AI_BASE_URL:http://127.0.0.1:8000}
+
+logging:
+  level:
+    com.visionai.parking: INFO
+    com.visionai.parking.domain.charging.occupancy: DEBUG

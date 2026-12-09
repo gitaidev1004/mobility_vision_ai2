@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------------------
+# 실시간 주차 공간 및 혼잡도 안내 서비스 — 업무 서버
+#   운영에서는 환경 변수로 덮어쓴다.
+# ---------------------------------------------------------------------------
+spring:
+  application:
+    name: parking-occupancy
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/occupancy_db
+    username: parking
+    password: parking1234
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      # 2초마다 카메라 8대의 결과가 들어온다. 커넥션이 모자라면 스캔이
+      # 큐에 밀리고, 그 지연이 그대로 '안내 화면이 보는 과거'가 된다.
+      maximum-pool-size: 20
+      connection-timeout: 3000
+
+  jpa:
+    hibernate:
+      # 표는 SQL 스크립트로 직접 만든다. 부분 인덱스와 CHECK 제약은
+      # JPA 가 만들어 주지 못하므로 자동 생성에 맡길 수 없다.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Seoul
+          batch_size: 50
+        order_inserts: true
+    open-in-view: false
+    show-sql: false
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Asia/Seoul
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+
+# ---------------------------------------------------------------------------
+# 점유 판정 설정. AI 서버의 .env 와 **같은 값**이어야 한다.
+# 두 곳이 어긋나면 같은 스캔을 두 서버가 다르게 읽는다.
+# ---------------------------------------------------------------------------
+occupancy:
+  thresholds:
+    occupied-ioa: 0.55
+    free-ioa: 0.20
+    straddle-ioa: 0.35
+    confirm-frames: 3
+  # 촬영에서 처리까지 이 시간을 넘기면 지연 경고를 남긴다(초)
+  lag-warn-seconds: 30
+  # 면 집계와 입출차 집계의 차이가 이보다 크면 불일치로 기록한다
+  mismatch-tolerance: 2
+  # 혼잡도 눈금을 찍는 주기
+  snapshot-cron: "0 */10 * * * *"
+
+ai:
+  base-url: http://localhost:8000
+  connect-timeout: 2000
+  read-timeout: 5000
+
+logging:
+  level:
+    com.visionai.parking: INFO

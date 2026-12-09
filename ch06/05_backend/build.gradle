@@ -1,0 +1,62 @@
+// ---------------------------------------------------------------------------
+// 렌터카 인수·반납 자동화 백엔드
+//   - Spring Boot 4.0.7 (Spring Framework 7)
+//   - Zulu OpenJDK 21
+//   - PostgreSQL 16 + Spring Data JPA
+// ---------------------------------------------------------------------------
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.7'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.visionai'
+version = '1.0.0'
+description = 'Rental vehicle handover automation'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    runtimeOnly 'org.postgresql:postgresql'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-parameters'
+}
+
+// ---------------------------------------------------------------------------
+// 순수 자바 자기 검증 하네스.
+//   스프링을 올리지 않고 JDK 만으로 판정 규칙을 확인한다.
+//   gradle selfCheck 로 네 가지 하네스를 한 번에 돌린다.
+// ---------------------------------------------------------------------------
+tasks.register('selfCheck', JavaExec) {
+    group = 'verification'
+    description = '번호 비교·계약 상태·점검 비교·사진 경로 자기 검증'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'PlateMatchSelfCheck'
+}

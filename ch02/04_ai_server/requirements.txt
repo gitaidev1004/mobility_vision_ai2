@@ -1,0 +1,20 @@
+# AI 추론 서버 의존성 (Python 3.12)
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-multipart==0.0.20
+
+# 비전
+opencv-python==4.10.0.84
+numpy==2.1.3
+pillow==11.0.0
+
+# 모델 (가중치를 쓰는 경우에만 필요하다)
+torch==2.5.1
+ultralytics==8.3.55
+easyocr==1.7.2
+
+# 테스트
+pytest==8.3.4
+httpx==0.28.1

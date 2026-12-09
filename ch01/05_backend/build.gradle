@@ -1,0 +1,61 @@
+// ---------------------------------------------------------------------------
+// 비전 AI 주차·차량 관리 공통 백엔드
+//   - Spring Boot 4.0.x (Spring Framework 7)
+//   - Zulu OpenJDK 21
+//   - PostgreSQL + Spring Data JPA
+// ---------------------------------------------------------------------------
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.7'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.visionai'
+version = '1.0.0'
+description = 'Vision AI parking common backend'
+
+java {
+    // Zulu OpenJDK 21 을 사용한다. toolchain 을 지정하면 PC에 여러 JDK가 있어도
+    // 항상 같은 버전으로 컴파일된다.
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 웹 계층: REST 컨트롤러, 내장 톰캣
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    // 데이터 계층: JPA, Hibernate 7
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // 요청 값 검증: @NotBlank, @Size 등
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    // 상태 점검 엔드포인트
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // PostgreSQL 드라이버
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // 개발 편의 도구(선택)
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // 테스트: JUnit 5, Mockito, MockMvc
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
+}
+
+// 컴파일 시 한글 주석이 깨지지 않도록 인코딩을 고정한다.
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-parameters'
+}

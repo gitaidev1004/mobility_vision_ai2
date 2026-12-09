@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.7'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.visionai'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-parameters'
+}
+
+/**
+ * 장기 점유 판정기만 따로 컴파일해 JDK 만으로 돌리는 과제.
+ *
+ * 스프링 컨텍스트를 올리지 않으므로 경계값 28건이 0.1초에 끝난다.
+ * 정책 값을 바꿀 때마다 이것부터 돌린다.
+ */
+tasks.register('selfcheck', JavaExec) {
+    description = '장기 점유 판정기 경계값 하네스'
+    group = 'verification'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'OverstaySelfCheck'
+}

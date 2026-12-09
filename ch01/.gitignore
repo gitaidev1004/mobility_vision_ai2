@@ -1,0 +1,26 @@
+# 파이썬
+.venv/
+__pycache__/
+*.pyc
+
+# 생성 데이터와 모델 가중치
+data/
+models/
+*.pt
+
+# AI 서버 환경 변수
+04_ai_server/.env
+
+# 자바 / Gradle
+05_backend/build/
+05_backend/.gradle/
+05_backend/bin/
+
+# 노드 / Vite
+06_frontend/node_modules/
+06_frontend/dist/
+
+# 편집기
+.idea/
+.vscode/
+*.iml

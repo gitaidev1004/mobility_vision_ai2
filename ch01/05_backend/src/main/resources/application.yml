@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# 공통 백엔드 설정
+#   개발용 기본값이며, 운영에서는 환경 변수로 덮어쓴다.
+# ---------------------------------------------------------------------------
+spring:
+  application:
+    name: parking-common
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/parking_db
+    username: parking
+    password: parking1234
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 3000
+
+  jpa:
+    hibernate:
+      # 테이블은 SQL 스크립트로 직접 만들므로 검증만 한다.
+      # 처음 실습할 때만 create 로 바꾸어 자동 생성을 확인해 볼 수 있다.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Seoul
+    open-in-view: false
+    show-sql: true
+
+  jackson:
+    # JSON 응답의 시각 표기를 ISO-8601 로 고정한다.
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Asia/Seoul
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+# AI 추론 서버 연동 설정
+ai:
+  base-url: http://localhost:8000
+  connect-timeout: 2s
+  read-timeout: 10s
+  plate-path: /api/v1/recognition/plate
+
+# CORS 허용 출처(Vue 개발 서버)
+app:
+  cors:
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.visionai.parking: debug
+    org.hibernate.orm.jdbc.bind: trace

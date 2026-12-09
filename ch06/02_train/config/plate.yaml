@@ -1,0 +1,12 @@
+# YOLO11 번호판 탐지 학습 설정
+# 클래스가 하나뿐인 탐지 문제다. 차량 전체가 아니라 번호판만 찾는다.
+path: ../data/yolo
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: plate
+
+# 렌터카 인수 사진의 번호판은 화면에서 작게 잡힌다. imgsz 를 960 으로 키우면
+# 작은 글자 영역의 재현율이 올라가지만 학습 시간이 두 배 가까이 늘어난다.

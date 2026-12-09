@@ -1,0 +1,23 @@
+# 생성물
+data/dataset/
+data/multi/
+data/yolo/
+data/server/
+data/output/
+data/eval_report.json
+__pycache__/
+*.pyc
+
+# 빌드
+05_backend/build/
+05_backend/.gradle/
+06_frontend/node_modules/
+06_frontend/dist/
+
+# 모델 가중치 (용량이 커서 소스에 포함하지 않는다)
+04_ai_server/models/
+02_train/runs/
+
+# 환경
+.env
+.venv/

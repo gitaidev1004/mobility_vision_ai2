@@ -1,0 +1,82 @@
+# ---------------------------------------------------------------------------
+# 방문 차량 관리 서버 설정
+#   개발용 기본값이며, 운영에서는 환경 변수로 덮어쓴다.
+# ---------------------------------------------------------------------------
+spring:
+  application:
+    name: visit-management
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/visit_db
+    username: parking
+    password: ${DB_PASSWORD:parking1234}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 3000
+
+  jpa:
+    hibernate:
+      # 테이블은 SQL 스크립트로 직접 만든다. 배타 제약과 부분 유일 인덱스는
+      # JPA 가 만들어 주지 못하므로 자동 생성에 맡길 수 없다.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Seoul
+    open-in-view: false
+    show-sql: true
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Asia/Seoul
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+# ---------------------------------------------------------------------------
+# JWT. 비밀키는 반드시 환경 변수로 주입한다. 아래 기본값은 개발 전용이다.
+# ---------------------------------------------------------------------------
+jwt:
+  secret: ${JWT_SECRET:visit-management-dev-secret-key-change-me-0123456789}
+  access-ttl-seconds: 1800
+  issuer: visit-api
+
+# ---------------------------------------------------------------------------
+# 방문 허용 시간 규칙. 단지마다 다르므로 설정으로 뺐다.
+# ---------------------------------------------------------------------------
+visit:
+  grace-minutes: 30         # 허용 시간 앞뒤 유예
+  max-stay-minutes: 360     # 체류 상한(6시간)
+  max-window-hours: 12      # 예약 한 건의 최대 길이
+  min-lead-minutes: 0       # 0 이면 지금 당장도 예약 가능
+
+ai:
+  base-url: http://localhost:8000
+  verify-path: /api/v1/visit/verify
+  rematch-path: /api/v1/visit/rematch
+  service-token: ${AI_SERVICE_TOKEN:change-me-in-production}
+  connect-timeout: 2s
+  read-timeout: 5s
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.visionai.parking: debug
+    org.springframework.security: info

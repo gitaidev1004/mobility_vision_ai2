@@ -1,0 +1,56 @@
+/* 안내 화면 공통 스타일.
+   운영자 화면은 정보 밀도를 높이고, 이용자 화면은 글자를 키운다.
+   주차장 입구 모니터는 3~5m 떨어져 보므로 본문 14px 로는 읽히지 않는다. */
+:root {
+  --free: #3fa45b;
+  --busy: #f0b429;
+  --full: #d8452f;
+  --uncertain: #8b949e;
+  --ink: #1f2329;
+  --muted: #6b7280;
+  --line: #dfe3e8;
+  --bg: #f6f7f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.wrap { padding: 16px 20px; max-width: 1180px; margin: 0 auto; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; }
+.card > h2 { font-size: 15px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.card > .body { padding: 12px; }
+
+.kpi { display: flex; gap: 10px; margin-bottom: 12px; }
+.kpi > div { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .value { font-size: 28px; font-weight: 700; }
+
+.level-SMOOTH { color: var(--free); }
+.level-NORMAL { color: var(--free); }
+.level-BUSY { color: var(--busy); }
+.level-FULL { color: var(--full); }
+
+.badge { display: inline-block; border-radius: 10px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+.badge.ok { background: #dcfce7; color: #15803d; }
+.badge.warn { background: #fef3c7; color: #92400e; }
+.badge.bad { background: #fee2e2; color: #b42318; }
+.badge.gray { background: #eef0f3; color: #4b5563; }
+
+.bar { background: #eef0f3; border-radius: 4px; height: 10px; overflow: hidden; }
+.bar > i { display: block; height: 10px; }
+
+.slot-free { fill: #3fa45b; }
+.slot-occupied { fill: #d8452f; }
+.slot-uncertain { fill: #c9ced6; }
+.slot-straddling { fill: #e8743b; }
+
+/* 이용자용 안내 페이지는 따로 크게 */
+.guide { text-align: center; padding: 28px 20px; }
+.guide .big { font-size: 72px; font-weight: 800; line-height: 1; }
+.guide .floor { font-size: 34px; font-weight: 700; margin-top: 10px; }
+.guide .hint { font-size: 18px; color: var(--muted); margin-top: 8px; }

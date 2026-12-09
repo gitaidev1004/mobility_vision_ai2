@@ -1,0 +1,31 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --line: #dfe3e8;
+  --text: #1f2329;
+  --muted: #6b7280;
+  --blue: #2563eb;
+  --green: #15803d;
+  --amber: #92400e;
+  --red: #b42318;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; }
+.wrap { padding: 16px 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 12px; }
+.card .hd { border-bottom: 1px solid #eceef1; padding: 9px 12px; font-weight: 700; }
+.card .bd { padding: 12px; }
+table.grid { width: 100%; border-collapse: collapse; }
+table.grid th { background: #f3f4f6; padding: 6px 8px; text-align: left; font-size: 13px; }
+table.grid td { border-bottom: 1px solid #eceef1; padding: 6px 8px; font-size: 13px; }
+.pill { display: inline-block; border-radius: 9px; padding: 2px 8px; font-size: 12px; font-weight: 700; }
+.pill.ok { background: #dcfce7; color: var(--green); }
+.pill.warn { background: #fef3c7; color: var(--amber); }
+.pill.bad { background: #fee2e2; color: var(--red); }
+.pill.info { background: #dbeafe; color: var(--blue); }
+.pill.gray { background: #eef0f3; color: #4b5563; }
+.btn { background: var(--blue); color: #fff; border: 0; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+.btn.sec { background: #fff; color: #374151; border: 1px solid #d1d5db; }
+.banner { border-radius: 6px; padding: 9px 12px; margin-bottom: 12px; font-size: 13px; }
+.banner.warn { background: #fef3c7; color: var(--amber); }
+.banner.bad { background: #fee2e2; color: var(--red); }

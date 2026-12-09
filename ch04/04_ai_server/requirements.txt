@@ -1,0 +1,18 @@
+# 주차면 점유 분석 서버 — Python 3.12
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+python-multipart==0.0.20
+
+# 비전
+opencv-python-headless==4.10.0.84
+numpy==2.1.3
+
+# 선택: YOLO 탐지기를 쓸 때만 필요하다. 설치하지 않아도
+# BlobVehicleDetector 로 4.3 이후를 전부 실습할 수 있다.
+# torch==2.5.1
+# ultralytics==8.3.49
+
+# 시험
+pytest==8.3.4
+httpx==0.28.1
